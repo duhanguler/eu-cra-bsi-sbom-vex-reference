@@ -1,0 +1,117 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:1a2b3c4d-99f0-4a8e-b711-0f9e8d7c2026",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-21T10:25:00Z",
+    "authors": [
+      {
+        "name": "Atlas Endustriyel Otomasyon Ar-Ge (Reference Fixture)",
+        "email": "m.karaca@atlas-otomasyon.example"
+      }
+    ],
+    "component": {
+      "bom-ref": "pkg:generic/reference-cortexm-ctrl@1.0.0-ref",
+      "type": "firmware",
+      "name": "reference-cortexm-ctrl.bin",
+      "version": "1.0.0-ref",
+      "description": "Referans KernID DWARF VEX fixture: code_not_present (2FA onayli), exploitable (erisilebilir) ve config_only (in_triage) ornekleri."
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:github/Mbed-TLS/mbedtls@3.6.0",
+      "type": "library",
+      "name": "mbedtls",
+      "version": "3.6.0",
+      "purl": "pkg:github/Mbed-TLS/mbedtls@3.6.0"
+    },
+    {
+      "bom-ref": "pkg:github/hathach/tinyusb@0.20.0",
+      "type": "library",
+      "name": "tinyusb",
+      "version": "0.20.0",
+      "purl": "pkg:github/hathach/tinyusb@0.20.0"
+    },
+    {
+      "bom-ref": "pkg:generic/lwip@2.1.2",
+      "type": "library",
+      "name": "lwip",
+      "version": "2.1.2",
+      "purl": "pkg:generic/lwip@2.1.2"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2024-45158",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-45158"
+      },
+      "analysis": {
+        "state": "not_affected",
+        "justification": "code_not_present",
+        "detail": "Unstripped debug ELF built with arm-none-eabi-gcc -g -ffunction-sections -fdata-sections -Wl,--gc-sections -Os. Discarded by GNU ld (.map Discarded input sections); absent from linked .symtab and DWARF DW_TAG_inlined_subroutine records for mbedtls_ecdsa_der_to_raw() and mbedtls_ecdsa_raw_to_der() (library/psa_util.c); portal TOTP 2FA approved (m.karaca)."
+      },
+      "affects": [
+        {
+          "ref": "pkg:github/Mbed-TLS/mbedtls@3.6.0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-61497",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61497"
+      },
+      "analysis": {
+        "state": "exploitable",
+        "response": [
+          "update"
+        ],
+        "detail": "Reachable in linked ELF: CFG_TUH_HID enabled and tuh_hid_parse_report_descriptor() found in .symtab (src/class/hid/hid_host.c); patch to TinyUSB 0.21.0 scheduled before WORM seal."
+      },
+      "affects": [
+        {
+          "ref": "pkg:github/hathach/tinyusb@0.20.0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-27809",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-27809"
+      },
+      "analysis": {
+        "state": "in_triage",
+        "detail": "Fail-closed DWARF/.map rule (kind: config_only, config_guard: MBEDTLS_SSL_CLI_C): CVE-2025-27809 depends on runtime TLS client configuration; automatic not_affected suppressed pending manual security review."
+      },
+      "affects": [
+        {
+          "ref": "pkg:github/Mbed-TLS/mbedtls@3.6.0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2020-22283",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-22283"
+      },
+      "analysis": {
+        "state": "not_affected",
+        "justification": "code_not_present",
+        "detail": "LWIP_IPV6 and LWIP_ICMP6 disabled at build time; .text.icmp6_send_response_with_addrs_and_netif discarded by GNU ld --gc-sections and absent from linked .symtab and DWARF inline records (core/ipv6/icmp6.c); portal TOTP 2FA approved (m.karaca)."
+      },
+      "affects": [
+        {
+          "ref": "pkg:generic/lwip@2.1.2"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:7b4d2e90-8c3a-4b11-9d2a-6e1f4c8b2026",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-18T11:10:00Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "kernid",
+          "version": "0.1.0",
+          "supplier": {
+            "name": "KernID",
+            "url": [
+              "https://kernid.com"
+            ]
+          }
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "Atlas Endustriyel Otomasyon Ar-Ge",
+        "email": "security@atlas-otomasyon.example"
+      }
+    ],
+    "supplier": {
+      "name": "Atlas Endustriyel Otomasyon A.S.",
+      "url": [
+        "https://atlas-otomasyon.example"
+      ]
+    },
+    "component": {
+      "bom-ref": "pkg:generic/aio400-ctrl@2.4.1",
+      "type": "firmware",
+      "name": "aio400-ctrl-2.4.1.bin",
+      "version": "2.4.1",
+      "description": "Kisaltilmis 3-bilesenli BSI TR-03183-2 referans SBOM fixture (AIO-400 v2.4.1).",
+      "purl": "pkg:generic/aio400-ctrl@2.4.1",
+      "supplier": {
+        "name": "Atlas Endustriyel Otomasyon A.S.",
+        "url": [
+          "https://atlas-otomasyon.example"
+        ]
+      },
+      "licenses": [
+        {
+          "license": {
+            "name": "LicenseRef-Proprietary"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5a21d9f48c01b37e6a92f014c8d73b219f04e68a2c51d703b9e84a16f2d0c3584f91a20e7b6c3d851e40a9f27c6b1d083e5a92f41c7d8b306e2a59f14c8d073b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:component:filename",
+          "value": "aio400-ctrl-2.4.1.bin"
+        },
+        {
+          "name": "bsi:component:executable",
+          "value": "executable"
+        },
+        {
+          "name": "bsi:component:archive",
+          "value": "no archive"
+        },
+        {
+          "name": "bsi:component:structured",
+          "value": "unstructured"
+        },
+        {
+          "name": "cra:recital-77:confidentiality",
+          "value": "Annex VII internal technical file (not public)"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:github/Mbed-TLS/mbedtls@3.6.0",
+      "type": "library",
+      "name": "mbedtls",
+      "version": "3.6.0",
+      "purl": "pkg:github/Mbed-TLS/mbedtls@3.6.0",
+      "cpe": "cpe:2.3:a:arm:mbed_tls:3.6.0:*:*:*:*:*:*:*",
+      "supplier": {
+        "name": "TrustedFirmware.org",
+        "url": [
+          "https://www.trustedfirmware.org/projects/mbed-tls/"
+        ]
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7b39e014a2f8d651c903e4b27a1f68d0c529a4e7f1b83d60c4a2e9f51b73d8049c1e5b27a0f84d632c9e1a74b5f08d361a4c9e28b7f05d316a8e4c29f7b10d54"
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:component:filename",
+          "value": "libmbedcrypto.a"
+        },
+        {
+          "name": "bsi:component:executable",
+          "value": "non-executable"
+        },
+        {
+          "name": "bsi:component:archive",
+          "value": "archive"
+        },
+        {
+          "name": "bsi:component:structured",
+          "value": "unstructured"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:generic/lwip@2.1.2",
+      "type": "library",
+      "name": "lwip",
+      "version": "2.1.2",
+      "purl": "pkg:generic/lwip@2.1.2",
+      "cpe": "cpe:2.3:a:lwip_project:lwip:2.1.2:*:*:*:*:*:*:*",
+      "supplier": {
+        "name": "lwIP Project",
+        "url": [
+          "https://savannah.nongnu.org/projects/lwip/"
+        ]
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "1ec52fb8ec4d121470c9c403bf9a065c4c5ea7fed352911e8ada2f248fd80d05ccb6e7f4fc3c3a21f2076552ae5d24cc9af7ee546ab24bf0da934d21a4663525"
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:component:filename",
+          "value": "liblwip.a"
+        },
+        {
+          "name": "bsi:component:executable",
+          "value": "non-executable"
+        },
+        {
+          "name": "bsi:component:archive",
+          "value": "archive"
+        },
+        {
+          "name": "bsi:component:structured",
+          "value": "unstructured"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:github/FreeRTOS/FreeRTOS-Kernel@11.1.0",
+      "type": "operating-system",
+      "name": "freertos-kernel",
+      "version": "11.1.0",
+      "purl": "pkg:github/FreeRTOS/FreeRTOS-Kernel@11.1.0",
+      "supplier": {
+        "name": "FreeRTOS Project",
+        "url": [
+          "https://www.freertos.org/"
+        ]
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "00ed7555b90f1591044f35be179bdaadc76e777816f55526f57ad1e8f4460831b909c4cf9a7f17d20037653013bbf5c1e4272be0d7138f36946a5cc1f7abfef8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:component:filename",
+          "value": "libfreertos.a"
+        },
+        {
+          "name": "bsi:component:executable",
+          "value": "non-executable"
+        },
+        {
+          "name": "bsi:component:archive",
+          "value": "archive"
+        },
+        {
+          "name": "bsi:component:structured",
+          "value": "unstructured"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:generic/aio400-ctrl@2.4.1",
+      "dependsOn": [
+        "pkg:github/Mbed-TLS/mbedtls@3.6.0",
+        "pkg:generic/lwip@2.1.2",
+        "pkg:github/FreeRTOS/FreeRTOS-Kernel@11.1.0"
+      ]
+    },
+    {
+      "ref": "pkg:github/Mbed-TLS/mbedtls@3.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:generic/lwip@2.1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:github/FreeRTOS/FreeRTOS-Kernel@11.1.0",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2024-45158",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-45158"
+      },
+      "analysis": {
+        "state": "not_affected",
+        "justification": "code_not_present",
+        "detail": "Verified on unstripped debug ELF (-g -Os -ffunction-sections -Wl,--gc-sections): discarded by GNU ld (.map Discarded input sections); absent from linked .symtab and DWARF DW_TAG_inlined_subroutine for mbedtls_ecdsa_der_to_raw() / mbedtls_ecdsa_raw_to_der() (library/psa_util.c); portal TOTP 2FA approved (m.karaca)."
+      },
+      "affects": [
+        {
+          "ref": "pkg:github/Mbed-TLS/mbedtls@3.6.0"
+        }
+      ]
+    }
+  ]
+}

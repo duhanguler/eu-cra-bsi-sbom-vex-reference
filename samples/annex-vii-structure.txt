@@ -1,0 +1,43 @@
+# KernID - Ornek AB CRA (2024/2847) Ek VII 10+ Yillik WORM Arsiv ve Portal Cikti Yapisi
+# Sample EU CRA Annex VII 10+ Year Immutable (WORM) Archive & Portal Export Structure
+# Reference: Regulation (EU) 2024/2847 Art. 13(5), Art. 13(9), Art. 13(13), Art. 14(1)-(4), Art. 14(7)-(8), Annex I, Annex II, Annex V, Annex VII, Recital 77
+# Plus EU Machinery Regulation (EU) 2023/1230 Annex III §1.1.9 & §1.2.1 (effective Jan 20, 2027)
+
+# 1. En Az 10 Yil (Destek Suresi Daha Uzunsa O Sure Boyunca) Degistirilemez WORM Ek VII ZIP Arsivi
+# AES-256-GCM sifreli kasa (R2 WORM veya on-prem S3/MinIO Object Lock) + SHA-512 butunluk dogrulamasi
+# 0 bayt kaynak kod (.c/.h), 0 bayt unstripped .elf/.map icerir.
+# Standart 10 temel dosya + Typst PDF derleyicisi aktif ortamda 3 gomulu PDF (toplam 13 dosya, tamami SHA512SUMS icinde):
+annex-vii-aio-400-ctrl-2.4.1.zip
+├── SHA512SUMS                # Paketteki tum dosyalarin SHA-512 ozet listesi (cevrimdisi sha512sum -c ile dogrulanir)
+├── manifest.json             # schema_version: kernid.annex-vii/v1 · urun sinifi, build/sbom SHA-512, WORM muhur & saklama tarihi
+├── dossier-profile.json      # Uretici, AB yetkili temsilcisi, imzaci ve Ek II dil profili meta verisi
+├── sbom.json                 # BSI TR-03183-2 v2.1.0 CycloneDX 1.6 SBOM (her bilesende SHA-512 ve bsi:component:*)
+├── bsi-validation.json       # 12/12 deterministik BSI TR-03183-2 dogrulama raporu
+├── vex.json                  # DWARF/linker .map erisilebilirlik kanitli ve kisisel TOTP 2FA onay izli VEX kayitlari
+├── vex.openvex.json          # Standart OpenVEX v0.2.0 disa aktarimi
+├── vex.csaf.json             # OASIS CSAF 2.0 VEX guvenlik belgesi
+├── compliance-annex-i.json   # 21 CRA Ek I (+ Makine 2023/1230 kapsamindaki urunlerde 2 Ek III) canli kanit matrisi
+├── tara-threats.json         # Gomulu saldiri yuzeyi TARA-Lite tehdit ve azaltim kayitlari
+├── annex-i-risk.pdf          # [Typst aktifse ZIP'e gomulu + /compliance] Ek I + Makine 2023/1230 (§1.1.9/§1.2.1) + TARA-Lite PDF
+├── annex-ii-guide.pdf        # [Typst aktifse ZIP'e gomulu + /compliance] CRA Ek II kullanici guvenlik rehberi (TR/EN/DE kaynak)
+└── annex-v-doc.pdf           # [Typst aktifse ZIP'e gomulu + /compliance] Tek AB Uygunluk Beyani CRA eki / Ek V taslagi PDF
+
+# 2. Portal (/enisa, /cvd, /oem-pack, /audit-room) & CLI Ek Disa Aktarimlari
+portal-and-cli-exports/
+├── enisa-srp-24h-72h-14d.json  # ENISA Madde 14 (14(1)-(4), 14(7) CSIRT) SRP v1.0 taslagi (14g yama/onlem · 1 ay ciddi olay) + Madde 14(8) musteri bulteni
+├── security.txt                # CRA Ek I Bol. II(5) & RFC 9116 /.well-known/security.txt canli dogrulama kaydi
+├── oem-passport-token-link     # Recital 77 kapsaminda kamuya kapali, adlandirilmis OEM alici linki + WebCrypto SHA-512 ZIP dogrulayici
+└── read-only-audit-room        # (/audit-room) Onaylanmis Kurulus / AB piyasa gozetim otoritesi icin salt-okunur Ek VII inceleme gorunumu
+
+# 3. Ureticinin Mevcut CE Klasorunde Kalan Belgeler (KernID'ye yuklenmez)
+manufacturer-existing-ce-dossier/
+├── lvd-emc-red-machinery-reports/       # Mevcut LVD, EMC, RED, Makine test raporlari ve mekanik/elektrik emniyet dosyalari
+├── cra-annex-vii-point-6-test-reports/  # Harici urun siber guvenlik / fonksiyonel test raporlari (Ek VII Md. 6)
+└── signed-eu-declaration-of-conformity  # Uretici imzali tek AB Uygunluk Beyani (mevcut direktifler + CRA atfi)
+
+# 2 Haftalik Hazirlik Sprinti (Opsiyonel Baslangic Programi - Ilk 1 Urun Ailesi):
+# 1. CRA sinif ve Makine 2023/1230 kapsam on degerlendirmesi (nihai beyan uretici sorumlulugundadir)
+# 2. Mevcut derleme hattinda (GCC/Keil/IAR/CubeMX/ESP-IDF veya Yocto/Linux) ilk BSI SHA-512 SBOM + DWARF VEX taramasi
+# 3. Mevcut CE klasorune eklenecek Ek VII yazilim bolumu yapisi, 24 saat ENISA Madde 14 akisi ve CVD kurulumu
+# (Core paketine gecilmese de tum raporlar sizde kalir; teslimden itibaren 60 gun icinde yalnizca KernID Core veya Enterprise'a geciste %100 mahsup edilir.)
+# Iletisim: info@kernid.com | https://kernid.com/araclar/
